@@ -40,8 +40,8 @@ export const Wishes: React.FC = () => {
           reply_to: recipients.join(", "),
           from_name: name.trim(),
           message: message.trim(),
-          couple_names: `${SITE.couple.bride} & ${SITE.couple.groom}`,
-          wedding_date: SITE.betrothal.dateLabel,
+          couple_names: NAMES.joined,
+          wedding_date: SITE.wedding.dateLabel,
         },
         EMAILJS.publicKey,
       );

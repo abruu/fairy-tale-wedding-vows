@@ -1,5 +1,5 @@
 /**
- * Ancy & Ashish — Betrothal invitation.
+ * Ashish & Ancy — Wedding invitation (hosted by the groom's family).
  * Every word and image on the page comes from this file.
  *
  * Content marked `TODO` / lorem ipsum is a placeholder the family will
@@ -7,7 +7,7 @@
  */
 
 /** Deployed site URL — used for absolute OG/share URLs. TODO: set the real domain. */
-export const SITE_URL = "https://ancyashish.vercel.app";
+export const SITE_URL = "https://ashishancy.vercel.app";
 
 const LOREM_SHORT =
   "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.";
@@ -27,56 +27,55 @@ export const SITE = {
     wreath: "/ancy-ashish/wreath.webp",
   },
 
-  // ─── Families (verbatim from the invitation) ───
-  brideFamily: {
-    parents: "Mrs. Reena Francis & Mr. Francis C.A",
-    house: "Chiriyankandath House",
-    address: "Kayyala Road, Olarikkara, Pullazhi P.O, Thrissur - 680012",
-  },
+  // ─── Families (the groom's family hosts the wedding) ───
   groomFamily: {
-    relation: "S/o",
     parents: "Mrs. Reena Johnson & Mr. Johnson P. G (Late)",
     house: "Punnassery House",
     address: "Yordhanapuram, Angamaly - Kalady, Ernakulam",
   },
+  brideFamily: {
+    relation: "D/o",
+    parents: "Mrs. Reena Francis & Mr. Francis C.A",
+    house: "Chiriyankandath House",
+    address: "Kayyala Road, Olarikkara, Pullazhi P.O, Thrissur - 680012",
+  },
 
   invitation: {
-    hosts: "Mrs. Reena Francis & Mr. Francis C.A.",
-    body: "Cordially invite your gracious presence and blessings with family on the auspicious occasion of the Betrothal Ceremony of our daughter",
-    blessedLine: "Which will be blessed on",
+    hosts: "Mrs. Reena Johnson & Mr. Johnson P. G (Late)",
+    body: "Cordially invite your gracious presence and blessings with family on the auspicious occasion of the Holy Matrimony of our son",
+    blessedLine: "Which will be solemnised on",
   },
 
-  // ─── Events ───
-  betrothal: {
-    title: "Betrothal Ceremony",
-    iso: "2027-01-02T11:00:00+05:30",
-    /** Used for calendar files — a sensible window, not printed anywhere */
-    endIso: "2027-01-02T14:00:00+05:30",
-    dateLabel: "Saturday, 02 January 2027",
-    time: "11:00 AM",
-    venue: "Little Flower Church, Olarikkara, Thrissur",
-    lunch: "Little Flower Church Parish Hall, Olarikkara, Thrissur",
-    mapsQuery: "Little Flower Church, Olarikkara, Thrissur",
-    /** TODO: paste the exact Google Maps share link if the family has one */
-    mapsUrl: "",
-  },
+  // ─── The one event on this site ───
   wedding: {
     title: "Holy Matrimony",
     iso: "2027-01-10T12:05:00+05:30",
-    endIso: "2027-01-10T14:00:00+05:30",
+    /** Used for calendar files — a sensible window, not printed anywhere */
+    endIso: "2027-01-10T15:00:00+05:30",
     dateLabel: "Sunday, 10 January 2027",
     time: "12:05 PM",
     venue: "St. John the Baptist Church, Yordhanapuram, Angamaly - Kalady",
+    /** TODO: reception / lunch venue. Empty hides the "Lunch" line. */
+    lunch: "",
     mapsQuery: "St. John the Baptist Church, Yordhanapuram, Angamaly - Kalady",
+    /** TODO: paste the exact Google Maps share link if the family has one */
     mapsUrl: "",
   },
 
-  // ─── Placeholder content (to be supplied) ───
+  /** Small note at the foot of the invitation card; it disappears once the betrothal day is over. */
+  betrothal: {
+    title: "Betrothal",
+    /** The note is hidden from this moment on (midnight IST after the betrothal day). */
+    hideAfter: "2027-01-03T00:00:00+05:30",
+    dateLabel: "Saturday, 02 January 2027",
+    time: "11:00 AM",
+    venue: "Little Flower Church, Olarikkara, Thrissur",
+  },
+
   scripture: [
     {
-      quote:
-        "“And now these three remain: faith, hope and love. But the greatest of these is love.”",
-      reference: "1 Corinthians 13:13",
+      quote: "“Therefore what God has joined together, let no one separate.”",
+      reference: "Mark 10:9",
     },
   ],
   story: [
@@ -93,19 +92,21 @@ export const SITE = {
       photo: "couple-3",
     },
     {
-      label: "02 · 01 · 2027",
+      label: "10 · 01 · 2027",
       title: "Forever, blessed",
       text: LOREM_SHORT,
       photo: "couple-1",
     },
   ],
   footerNote: LOREM_SHORT,
+  /** Signed at the foot of the page. TODO: confirm the name for the groom's side. */
+  footerName: "Anju",
 
   // ─── Photos (/public/ancy-ashish) ───
   photos: [
-    { id: "couple-1", alt: "Ancy and Ashish among blush roses" },
-    { id: "couple-2", alt: "Ancy and Ashish sitting together" },
-    { id: "couple-3", alt: "Ancy and Ashish in the garden" },
+    { id: "couple-1", alt: "Ashish and Ancy among blush roses" },
+    { id: "couple-2", alt: "Ashish and Ancy sitting together" },
+    { id: "couple-3", alt: "Ashish and Ancy in the garden" },
   ],
   heroPhoto: "couple-1",
 
@@ -122,15 +123,22 @@ export const SITE = {
 
   // ─── SEO / sharing ───
   seo: {
-    title: "Ancy & Ashish · Betrothal · 02 January 2027",
+    title: "Ashish & Ancy · Wedding · 10 January 2027",
     description:
-      "Ancy & Ashish — Betrothal Ceremony on Saturday, 02 January 2027 at 11:00 AM, Little Flower Church, Olarikkara, Thrissur. With the blessings of our families, you are warmly invited.",
+      "Ashish & Ancy — Holy Matrimony on Sunday, 10 January 2027 at 12:05 PM, St. John the Baptist Church, Yordhanapuram, Angamaly - Kalady. With the blessings of our families, you are warmly invited.",
     ogImage: "/ancy-ashish/og.jpg",
     ogImageWidth: 1200,
     ogImageHeight: 630,
     themeColor: "#f7f3ea",
     locale: "en_IN",
   },
+};
+
+/** On this site the groom is named first: "Ashish & Ancy". */
+export const NAMES = {
+  first: SITE.couple.groom,
+  second: SITE.couple.bride,
+  joined: `${SITE.couple.groom} & ${SITE.couple.bride}`,
 };
 
 export const photoSrc = (id: string, size: "full" | "sm" = "full") => ({
@@ -156,7 +164,7 @@ export const calendarLink = (ev: {
       .replace(/\.\d{3}/, "");
   const p = new URLSearchParams({
     action: "TEMPLATE",
-    text: `${ev.title} · ${SITE.couple.bride} & ${SITE.couple.groom}`,
+    text: `${ev.title} · ${NAMES.joined}`,
     dates: `${fmt(ev.iso)}/${fmt(ev.endIso)}`,
     location: ev.venue,
     details: `${SITE_URL}`,

@@ -1,6 +1,6 @@
 import React, { useCallback, useLayoutEffect, useRef } from "react";
 import gsap from "gsap";
-import { SITE } from "../config";
+import { NAMES, SITE } from "../config";
 
 interface OpeningProps {
   /** Start the song — must run synchronously inside the tap for autoplay rules. */
@@ -94,8 +94,8 @@ export const Opening: React.FC<OpeningProps> = ({ onStart, onReveal, onComplete,
       .to(el, { autoAlpha: 0, duration: 0.45, ease: "power1.in" }, 1.7);
   }, [onStart, onReveal, onComplete, reducedMotion]);
 
-  const [b, g] = [SITE.couple.bride, SITE.couple.groom];
-  const date = new Date(SITE.betrothal.iso);
+  const [b, g] = [NAMES.first, NAMES.second];
+  const date = new Date(SITE.wedding.iso);
   const dd = String(date.getDate()).padStart(2, "0");
   const mm = String(date.getMonth() + 1).padStart(2, "0");
 
@@ -109,7 +109,7 @@ export const Opening: React.FC<OpeningProps> = ({ onStart, onReveal, onComplete,
       </div>
 
       <div className="aa-open-stage">
-        <p className="aa-eyebrow">The Betrothal of</p>
+        <p className="aa-eyebrow">The Wedding of</p>
         <div className="aa-open-seal">
           <img
             className="aa-open-wreath"

@@ -2,28 +2,28 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { componentTagger } from "lovable-tagger";
-import { SITE, SITE_URL } from "./src/ancy/config";
+import { NAMES, SITE, SITE_URL } from "./src/ancy/config";
 
-const { seo, couple, betrothal } = SITE;
-const displayDate = betrothal.dateLabel;
+const { seo, wedding } = SITE;
+const displayDate = wedding.dateLabel;
 
 const siteUrl = SITE_URL.replace(/\/$/, "");
 const absolute = (p: string) =>
   !p || /^https?:\/\//.test(p) ? p : `${siteUrl}${p.startsWith("/") ? p : `/${p}`}`;
 
-const names = `${couple.bride} & ${couple.groom}`;
+const names = NAMES.joined;
 const ogImage = absolute(seo.ogImage);
 
 /** Schema.org Event — only facts we actually have (no invented venue/address). */
 const jsonLd = JSON.stringify({
   "@context": "https://schema.org",
   "@type": "Event",
-  name: `Betrothal of ${names}`,
-  startDate: betrothal.iso,
+  name: `Wedding of ${names}`,
+  startDate: wedding.iso,
   location: {
     "@type": "Place",
-    name: betrothal.venue,
-    address: "Olarikkara, Thrissur, Kerala, India",
+    name: wedding.venue,
+    address: "Yordhanapuram, Angamaly - Kalady, Ernakulam, Kerala, India",
   },
   eventStatus: "https://schema.org/EventScheduled",
   eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",

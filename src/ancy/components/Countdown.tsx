@@ -3,15 +3,10 @@ import { useCountdown } from "@/v2/hooks/useCountdown";
 import { SITE } from "../config";
 
 /**
- * Counts to the betrothal; once that has passed it switches to the wedding,
- * and after the wedding it settles on a blessing line instead of zeros.
+ * Counts to the wedding; afterwards it settles on a blessing line instead of zeros.
  */
-export const useNextEvent = () => {
-  const now = Date.now();
-  if (new Date(SITE.betrothal.iso).getTime() > now) return { ...SITE.betrothal, label: "until the Betrothal" };
-  if (new Date(SITE.wedding.iso).getTime() > now) return { ...SITE.wedding, label: "until the Wedding" };
-  return null;
-};
+export const useNextEvent = () =>
+  new Date(SITE.wedding.iso).getTime() > Date.now() ? { ...SITE.wedding, label: "until the Wedding" } : null;
 
 const pad = (n: number) => String(n).padStart(2, "0");
 

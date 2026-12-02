@@ -1,7 +1,7 @@
 import React, { useLayoutEffect, useMemo, useRef } from "react";
 import gsap from "gsap";
 import { CalendarPlus } from "lucide-react";
-import { SITE, calendarLink, photoSrc } from "../config";
+import { NAMES, SITE, calendarLink, photoSrc } from "../config";
 import { Sprig } from "./Botanicals";
 import { Countdown } from "./Countdown";
 
@@ -17,7 +17,7 @@ const PETAL_TONES = ["var(--aa-blush)", "#f6e3dd", "var(--aa-pistachio)", "#e9b8
 export const Hero: React.FC<HeroProps> = ({ revealed, reducedMotion, onEnter }) => {
   const root = useRef<HTMLElement>(null);
   const played = useRef(false);
-  const b = SITE.betrothal;
+  const b = SITE.wedding;
   const d = new Date(b.iso);
   const img = photoSrc(SITE.heroPhoto);
 
@@ -89,13 +89,13 @@ export const Hero: React.FC<HeroProps> = ({ revealed, reducedMotion, onEnter }) 
           <p className="aa-eyebrow">
             With the love and blessings of our families,
             <br />
-            we joyfully invite you to celebrate our betrothal
+            we joyfully invite you to celebrate our wedding
           </p>
 
           <h1 className="aa-hero-names">
-            <span className="n aa-script">{SITE.couple.bride}</span>
+            <span className="n aa-script">{NAMES.first}</span>
             <span className="amp">with</span>
-            <span className="n aa-script">{SITE.couple.groom}</span>
+            <span className="n aa-script">{NAMES.second}</span>
           </h1>
 
           <div className="aa-hero-meta">

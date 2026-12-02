@@ -1,11 +1,12 @@
 import React from "react";
-import { SITE } from "../config";
+import { NAMES, SITE } from "../config";
 import { Corner, Cross } from "./Botanicals";
 
 /** The printed invitation, set as a framed paper card — wording verbatim. */
 export const Invitation: React.FC = () => {
-  const { brideFamily: bf, groomFamily: gf, invitation: inv, betrothal: ev } = SITE;
+  const { brideFamily: bf, groomFamily: gf, invitation: inv, wedding: ev } = SITE;
   const step = (i: number) => ({ "--d": `${i * 0.09}s` }) as React.CSSProperties;
+  const showBetrothal = Date.now() < new Date(SITE.betrothal.hideAfter).getTime();
 
   return (
     <section id="invitation" className="aa-section aa-invite">
@@ -19,7 +20,7 @@ export const Invitation: React.FC = () => {
           {inv.hosts}
         </p>
         <p className="aa-card-addr" data-reveal style={step(2)}>
-          {bf.house}, {bf.address}.
+          {gf.house}, {gf.address}.
         </p>
 
         <p className="aa-card-body" data-reveal style={step(3)}>
@@ -27,19 +28,19 @@ export const Invitation: React.FC = () => {
         </p>
 
         <h2 className="aa-card-name aa-script" data-reveal="blur" style={step(4)}>
-          {SITE.couple.bride}
+          {NAMES.first}
         </h2>
         <p className="aa-card-with" data-reveal style={step(5)}>
           with
         </p>
         <h2 className="aa-card-name aa-script" data-reveal="blur" style={step(6)}>
-          {SITE.couple.groom}
+          {NAMES.second}
         </h2>
 
         <p className="aa-card-son" data-reveal style={step(7)}>
-          {gf.relation} {gf.parents}
+          {bf.relation} {bf.parents}
           <br />
-          {gf.house}, {gf.address}
+          {bf.house}, {bf.address}
         </p>
 
         <hr className="aa-card-rule" />
@@ -52,16 +53,28 @@ export const Invitation: React.FC = () => {
           <small>{ev.time}</small>
         </p>
 
-        <div className="aa-card-where" data-reveal style={step(2)}>
+        <div className={`aa-card-where ${ev.lunch ? "" : "aa-card-where--one"}`} data-reveal style={step(2)}>
           <div>
             <p className="aa-eyebrow">Venue</p>
             <p>{ev.venue}</p>
           </div>
-          <div>
-            <p className="aa-eyebrow">Lunch</p>
-            <p>{ev.lunch}</p>
-          </div>
+          {ev.lunch && (
+            <div>
+              <p className="aa-eyebrow">Lunch</p>
+              <p>{ev.lunch}</p>
+            </div>
+          )}
         </div>
+
+        {showBetrothal && (
+          <aside className="aa-card-note" data-reveal style={step(3)} aria-label={SITE.betrothal.title}>
+            <p className="aa-eyebrow">{SITE.betrothal.title}</p>
+            <p>
+              {SITE.betrothal.dateLabel} · {SITE.betrothal.time}
+            </p>
+            <p>{SITE.betrothal.venue}</p>
+          </aside>
+        )}
       </article>
     </section>
   );

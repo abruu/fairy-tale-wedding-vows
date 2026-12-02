@@ -149,7 +149,7 @@ export const Footer: React.FC<{ onTop: () => void }> = ({ onTop }) => (
         <i />
       </span>
       <p className="aa-footer-names aa-script" data-reveal="blur">
-        Anson Francis
+        {SITE.footerName}
       </p>
     </div>
 

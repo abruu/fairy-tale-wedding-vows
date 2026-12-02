@@ -1,5 +1,5 @@
 import React from "react";
-import { CalendarPlus, Clock, MapPin, Navigation, UtensilsCrossed, Church } from "lucide-react";
+import { CalendarPlus, Clock, Navigation, UtensilsCrossed, Church } from "lucide-react";
 import { SITE, calendarLink, mapsLink } from "../config";
 import { Sprig, Wreath } from "./Botanicals";
 import { Countdown, EventCountdown, useNextEvent } from "./Countdown";
@@ -23,55 +23,25 @@ const dayParts = (iso: string) => {
   };
 };
 
-/** Two event cards: the betrothal (light, primary) and the wedding (deep forest). */
+/** The wedding — one primary card (the betrothal is over and is no longer shown). */
 export const Events: React.FC = () => {
-  const b = SITE.betrothal;
   const w = SITE.wedding;
-  const bd = dayParts(b.iso);
   const wd = dayParts(w.iso);
 
   return (
     <section id="celebrations" className="aa-section">
       <header className="aa-head">
         <p className="aa-eyebrow" data-reveal>
-          Save the Dates
+          Save the Date
         </p>
         <h2 className="aa-title" data-reveal style={{ "--d": "0.08s" } as React.CSSProperties}>
-          Two days, <em>one blessing</em>
+          Two hearts, <em>one blessing</em>
         </h2>
       </header>
 
-      <div className="aa-events-grid">
+      <div className="aa-events-grid aa-events-grid--one">
         <article className="aa-event" data-reveal>
           <Sprig className="aa-event-sprig" seed={21} />
-          <p className="aa-eyebrow">{b.title}</p>
-          <div className="aa-event-date">
-            <b>{bd.day}</b>
-            <span>
-              <small>{bd.weekday}</small>
-              {bd.month}
-            </span>
-          </div>
-          <div className="aa-event-rows">
-            <Row icon={<Clock aria-hidden="true" />} label="Time" value={b.time} />
-            <Row icon={<Church aria-hidden="true" />} label="Venue" value={b.venue} />
-            <Row icon={<UtensilsCrossed aria-hidden="true" />} label="Lunch" value={b.lunch} />
-          </div>
-          <div className="aa-event-count">
-            <p className="aa-eyebrow">Counting down</p>
-            <EventCountdown iso={b.iso} doneText="Blessed on 02 January 2027 ✓" />
-          </div>
-          <div className="aa-event-actions">
-            <a className="aa-btn" href={mapsLink(b)} target="_blank" rel="noopener noreferrer">
-              <Navigation size={14} aria-hidden="true" /> Directions
-            </a>
-            <a className="aa-btn aa-btn--ghost" href={calendarLink(b)} target="_blank" rel="noopener noreferrer">
-              <CalendarPlus size={14} aria-hidden="true" /> Add to Calendar
-            </a>
-          </div>
-        </article>
-
-        <article className="aa-event aa-event--dark" data-reveal style={{ "--d": "0.15s" } as React.CSSProperties}>
           <p className="aa-eyebrow">{w.title}</p>
           <div className="aa-event-date">
             <b>{wd.day}</b>
@@ -82,17 +52,18 @@ export const Events: React.FC = () => {
           </div>
           <div className="aa-event-rows">
             <Row icon={<Clock aria-hidden="true" />} label="Time" value={w.time} />
-            <Row icon={<MapPin aria-hidden="true" />} label="Church" value={w.venue} />
+            <Row icon={<Church aria-hidden="true" />} label="Church" value={w.venue} />
+            {w.lunch && <Row icon={<UtensilsCrossed aria-hidden="true" />} label="Lunch" value={w.lunch} />}
           </div>
           <div className="aa-event-count">
             <p className="aa-eyebrow">Counting down</p>
             <EventCountdown iso={w.iso} doneText="Joined in Holy Matrimony ✓" />
           </div>
           <div className="aa-event-actions">
-            <a className="aa-btn aa-btn--light" href={mapsLink(w)} target="_blank" rel="noopener noreferrer">
+            <a className="aa-btn" href={mapsLink(w)} target="_blank" rel="noopener noreferrer">
               <Navigation size={14} aria-hidden="true" /> Directions
             </a>
-            <a className="aa-btn aa-btn--line-light" href={calendarLink(w)} target="_blank" rel="noopener noreferrer">
+            <a className="aa-btn aa-btn--ghost" href={calendarLink(w)} target="_blank" rel="noopener noreferrer">
               <CalendarPlus size={14} aria-hidden="true" /> Add to Calendar
             </a>
           </div>
@@ -102,7 +73,7 @@ export const Events: React.FC = () => {
   );
 };
 
-/** Deep band: scripture (placeholder) + the big live countdown. */
+/** Deep band: scripture verses + the big live countdown. */
 export const CountdownBand: React.FC = () => {
   const next = useNextEvent();
   return (

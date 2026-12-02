@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   Ancy & Ashish — "Garden Betrothal"
+   Ashish & Ancy — "Garden Wedding"
    Ivory paper · olive ink · pistachio & sage · blush rose · soft gold
    Palette lifted from the betrothal portrait (pistachio saree, blush
    roses, ivory wall). Fonts: Fraunces / Pinyon Script / Manrope.
@@ -400,8 +400,11 @@ html.lenis body { height: auto; }
     radial-gradient(35% 40% at 8% 85%, rgba(201, 213, 156, 0.55), transparent 70%);
 }
 .aa-hero-text { position: relative; z-index: 2; }
-.aa-hero-names {
-  margin: 1.4rem 0 1.6rem;
+/* Extra room above and below: "Ashish"'s tall ascenders and the long tail of
+   the "y" in "Ancy" would otherwise touch the eyebrow and the date line.
+   `.aa-root` prefix: the `.aa-root :is(h1…) { margin: 0 }` reset outranks a bare class. */
+.aa-root .aa-hero-names {
+  margin: 2.2rem 0 3.4rem;
   color: var(--aa-ink);
   display: grid;
   line-height: 0.95;
@@ -566,7 +569,7 @@ html.lenis body { height: auto; }
   }
   /* Sized off the viewport height so the names always land on the first screen */
   .aa-hero-photo { order: -1; width: min(56vw, 15rem, calc(34svh * 3 / 4.15)); }
-  .aa-hero-names { margin: 0.9rem 0 1.1rem; }
+  .aa-root .aa-hero-names { margin: 1.5rem 0 2rem; }
   .aa-hero-names { justify-items: center; }
   .aa-hero-names .amp { margin: 0.5rem 0 0.35rem; justify-content: center; }
   .aa-hero-names .amp::before { content: ""; width: 2.5rem; height: 1px; background: var(--aa-gold-soft); }
@@ -647,6 +650,19 @@ html.lenis body { height: auto; }
 .aa-card-where div { border-top: 1px solid var(--aa-line); padding-top: 0.9rem; }
 .aa-card-where .aa-eyebrow { font-size: 0.6rem; }
 .aa-card-where p:last-child { font-family: var(--aa-f-display); font-size: 1.05rem; margin-top: 0.3rem; line-height: 1.4; }
+/* Small inset at the foot of the card: the betrothal that already took place */
+.aa-card-note {
+  margin: 2rem auto 0;
+  max-width: 22rem;
+  padding: 0.85rem 1.1rem 0.95rem;
+  border: 1px dashed var(--aa-gold-soft);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--aa-paper-2) 55%, transparent);
+  text-align: center;
+}
+.aa-card-note .aa-eyebrow { font-size: 0.58rem; margin-bottom: 0.35rem; }
+.aa-card-note p:not(.aa-eyebrow) { font-size: 0.82rem; line-height: 1.55; color: var(--aa-ink-soft); }
+.aa-card-where--one { grid-template-columns: 1fr; text-align: center; max-width: 26rem; margin-inline: auto; }
 @media (max-width: 560px) {
   .aa-card-where { grid-template-columns: 1fr; text-align: center; }
 }
@@ -659,6 +675,7 @@ html.lenis body { height: auto; }
   grid-template-columns: 1fr 1fr;
   gap: clamp(1.2rem, 3vw, 2rem);
 }
+.aa-events-grid--one { grid-template-columns: minmax(0, 36rem); justify-content: center; }
 .aa-event {
   position: relative;
   border-radius: 28px;
