@@ -143,7 +143,7 @@ export const Footer: React.FC<{ onTop: () => void }> = ({ onTop }) => (
     <Wreath className="aa-band-wreath" seed={9} />
     <div className="aa-footer-inner">
       <p className="aa-eyebrow" data-reveal>
-        With love &amp; prayers
+        {SITE.footerLead}
       </p>
       <span className="aa-footer-orn" aria-hidden="true">
         <i />

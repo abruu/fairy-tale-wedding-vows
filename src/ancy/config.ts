@@ -55,8 +55,8 @@ export const SITE = {
     dateLabel: "Sunday, 10 January 2027",
     time: "12:05 PM",
     venue: "St. John the Baptist Church, Yordhanapuram, Angamaly - Kalady",
-    /** TODO: reception / lunch venue. Empty hides the "Lunch" line. */
-    lunch: "",
+    /** Empty hides the "Lunch" line. */
+    lunch: "St. John the Baptist Church Parish Hall, Yordhanapuram",
     mapsQuery: "St. John the Baptist Church, Yordhanapuram, Angamaly - Kalady",
     /** TODO: paste the exact Google Maps share link if the family has one */
     mapsUrl: "",
@@ -99,8 +99,9 @@ export const SITE = {
     },
   ],
   footerNote: LOREM_SHORT,
-  /** Signed at the foot of the page. TODO: confirm the name for the groom's side. */
-  footerName: "Anju",
+  /** Signed at the foot of the page. */
+  footerLead: "Sharing the happiness",
+  footerName: "Alwin, Anju, Akshay, Evan",
 
   // ─── Photos (/public/ancy-ashish) ───
   photos: [
@@ -118,7 +119,7 @@ export const SITE = {
   // ─── Wishes (EmailJS) ───
   wishes: {
     /** TODO: who receives the wishes. Empty → the form shows "opening soon" instead of sending. */
-    recipientEmails: ["ancyfranciz@gmail.com"] as string[],
+    recipientEmails: ["ashishlive4@gmail.com"] as string[],
   },
 
   // ─── SEO / sharing ───
