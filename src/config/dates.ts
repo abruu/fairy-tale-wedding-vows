@@ -321,6 +321,10 @@ export const WEDDING_CONFIG = {
         src: "/abrinelsa/abrinelsa.jpg",
         alt: "Abrin and Elsa",
       },
+      {
+        src: "/abrinelsa/couple-2.jpg",
+        alt: "The couple holding hands on the steps of a heritage doorway",
+      },
     ],
   },
 
