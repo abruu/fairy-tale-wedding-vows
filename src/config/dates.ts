@@ -341,6 +341,10 @@ export const WEDDING_CONFIG = {
         src: "/abrinelsa/couple-6.jpg",
         alt: "Abrin and Elsa sitting together on a green bench",
       },
+      {
+        src: "/abrinelsa/couple-7.jpg",
+        alt: "Abrin and Elsa",
+      },
     ],
   },
 
