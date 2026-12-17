@@ -3089,3 +3089,198 @@
     display: none;
   }
 }
+
+/* ═══ Pre-wedding film ═══
+   Pinned stage (like .v2-journey): the track is 2.6 screens tall and the
+   100svh stage sticks while the layers move. No overflow: hidden on the
+   section — it would disable sticky. */
+.v2-film {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(198, 161, 91, 0.12) 0%, transparent 60%),
+    radial-gradient(ellipse at 15% 85%, rgba(var(--v2-accent-bright-rgb), 0.08) 0%, transparent 55%),
+    var(--v2-deep-charcoal);
+}
+.v2-film-head {
+  padding: clamp(5rem, 12vh, 8rem) 1.5rem 0;
+}
+.v2-film-track {
+  position: relative;
+  height: 260vh;
+  height: 260svh;
+}
+.v2-film-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+/* back layer — outlined names drifting sideways */
+.v2-film-word {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  margin: 0;
+  translate: 0 -50%;
+  white-space: nowrap;
+  font-family: var(--v2-font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(6rem, 21vw, 19rem);
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(230, 201, 138, 0.16);
+  pointer-events: none;
+  user-select: none;
+  will-change: transform;
+}
+
+/* middle layer — two stills, printed like photographs */
+.v2-film-still {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  width: clamp(9rem, 15vw, 14.5rem);
+  margin: 0;
+  padding: 7px 7px 26px;
+  background: var(--v2-ivory);
+  border-radius: 4px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  will-change: transform;
+}
+.v2-film-still img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  border-radius: 2px;
+}
+.v2-film-still--a {
+  top: 16%;
+  translate: calc(-50% - clamp(15rem, 30vw, 27rem)) 0;
+}
+.v2-film-still--b {
+  top: 26%;
+  translate: calc(-50% + clamp(15rem, 30vw, 27rem)) 0;
+  filter: brightness(0.82);
+}
+
+/* front layer — the film in an arched window */
+.v2-film-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+}
+.v2-film-frame {
+  position: relative;
+  height: min(76svh, 150vw);
+  aspect-ratio: 9 / 16;
+  border-radius: 999px 999px 26px 26px;
+  overflow: hidden;
+  background: #1a1612 url("/video/prewed-film-poster.webp") center / cover no-repeat;
+  box-shadow:
+    0 40px 90px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(230, 201, 138, 0.3);
+  will-change: transform;
+  /* Safari: keep the rounded clip while children transform. */
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+  isolation: isolate;
+}
+.v2-film-footage {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.v2-film-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.v2-film-frame-line {
+  position: absolute;
+  inset: 9px;
+  z-index: 2;
+  border: 1px solid rgba(240, 214, 160, 0.55);
+  border-radius: 999px 999px 18px 18px;
+  pointer-events: none;
+}
+.v2-film-ui {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 4rem 1.25rem 1.25rem;
+  display: grid;
+  justify-items: center;
+  gap: 0.85rem;
+  background: linear-gradient(to bottom, transparent, rgba(10, 9, 7, 0.6));
+}
+.v2-film-sound {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.05rem;
+  border-radius: 999px;
+  border: 1px solid rgba(230, 201, 138, 0.5);
+  background: rgba(22, 20, 15, 0.5);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  color: var(--v2-ivory);
+  font-family: var(--v2-font-sans);
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s, border-color 0.3s, transform 0.2s;
+}
+.v2-film-sound:hover { background: rgba(22, 20, 15, 0.7); }
+.v2-film-sound:active { transform: scale(0.96); }
+.v2-film-sound:focus-visible { outline: 2px solid var(--v2-gold-light); outline-offset: 3px; }
+.v2-film-sound.is-on { border-color: var(--v2-gold); background: rgba(198, 161, 91, 0.28); }
+.v2-film-bar {
+  width: 62%;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(244, 237, 225, 0.22);
+  overflow: hidden;
+}
+.v2-film-bar i {
+  display: block;
+  height: 100%;
+  background: linear-gradient(to right, var(--v2-gold), var(--v2-gold-light));
+  transform-origin: left center;
+}
+.v2-film-caption {
+  margin: 0;
+  font-family: var(--v2-font-sans);
+  font-size: 0.66rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(234, 228, 216, 0.6);
+  text-align: center;
+}
+.v2-film-caption span { color: var(--v2-gold); margin: 0 0.35em; }
+
+@media (max-width: 720px) {
+  .v2-film-track { height: 230vh; height: 230svh; }
+  .v2-film-frame { height: min(70svh, 150vw); }
+  /* the stills tuck behind the film and peek out at the edges */
+  .v2-film-still { width: 34vw; padding: 5px 5px 16px; }
+  .v2-film-still--a { top: 12%; translate: calc(-50% - 36vw) 0; }
+  .v2-film-still--b { top: 40%; translate: calc(-50% + 36vw) 0; }
+}
+
+/* Reduced motion: no pinning, no movement — just the film with a play button. */
+.v2-film--static .v2-film-track { height: auto; }
+.v2-film--static .v2-film-stage { position: relative; height: auto; padding: 3rem 0 5rem; }
+.v2-film--static .v2-film-still { display: none; }

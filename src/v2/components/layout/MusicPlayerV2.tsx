@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Play, Pause, Volume2, VolumeX } from 'lucide-react';
 import { WEDDING_CONFIG } from '@/config/dates';
 import { useScrolledPast } from '../../hooks/useScrolledPast';
+import { FILM_AUDIO_EVENT } from '../sections/FilmSection';
 
 const WAVE_DELAYS = ['0s', '0.15s', '0.3s', '0.45s', '0.3s'];
 
@@ -20,6 +21,8 @@ export const MusicPlayerV2: React.FC<MusicPlayerV2Props> = ({ autoPlay = false, 
   const [audioLoaded, setAudioLoaded] = useState(false);
   const [autoplayFailed, setAutoplayFailed] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  /** True while the pre-wedding film is playing with sound. */
+  const filmSoundRef = useRef(false);
 
   const audioSrc = WEDDING_CONFIG.media.musicUrl;
 
@@ -55,7 +58,7 @@ export const MusicPlayerV2: React.FC<MusicPlayerV2Props> = ({ autoPlay = false, 
 
   useEffect(() => {
     const retry = () => {
-      if (!audioRef.current || !autoPlay || !autoplayFailed) return;
+      if (!audioRef.current || !autoPlay || !autoplayFailed || filmSoundRef.current) return;
       audioRef.current.play()
         .then(() => { setIsPlaying(true); setAutoplayFailed(false); })
         .catch(() => {});
@@ -81,6 +84,30 @@ export const MusicPlayerV2: React.FC<MusicPlayerV2Props> = ({ autoPlay = false, 
         .catch(() => setIsPlaying(false));
     }
   };
+
+  // The pre-wedding film asks the song to step aside while its sound is on,
+  // and to come back afterwards — but only if the song was playing before.
+  const pausedForFilm = useRef(false);
+  useEffect(() => {
+    const onFilm = (e: Event) => {
+      const audio = audioRef.current;
+      if (!audio) return;
+      const filmPlaying = !!(e as CustomEvent<{ playing: boolean }>).detail?.playing;
+      filmSoundRef.current = filmPlaying;
+      if (filmPlaying) {
+        if (!audio.paused) {
+          audio.pause();
+          setIsPlaying(false);
+          pausedForFilm.current = true;
+        }
+      } else if (pausedForFilm.current) {
+        pausedForFilm.current = false;
+        audio.play().then(() => setIsPlaying(true)).catch(() => {});
+      }
+    };
+    window.addEventListener(FILM_AUDIO_EVENT, onFilm);
+    return () => window.removeEventListener(FILM_AUDIO_EVENT, onFilm);
+  }, []);
 
   const toggleMute = () => {
     if (!audioRef.current) return;

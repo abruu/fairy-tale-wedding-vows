@@ -14,6 +14,7 @@ import { WeddingDetailsSection } from "../components/sections/WeddingDetailsSect
 import { GallerySection } from "../components/sections/GallerySection";
 import { CountdownSection } from "../components/sections/CountdownSection";
 import { RSVPSection } from "../components/sections/RSVPSection";
+import { FilmSection } from "../components/sections/FilmSection";
 import { ThankYouSection } from "../components/sections/ThankYouSection";
 import { ArrowUp } from "lucide-react";
 import { useSmoothScroll } from "../hooks/useSmoothScroll";
@@ -52,7 +53,7 @@ const BackToTop: React.FC<{ lenisRef: React.MutableRefObject<Lenis | null> }> = 
 
 /**
  * Wedding V2 — Main page composing all sections.
- * Storytelling flow: Opening → Hero → Invitation → Story → Details → Gallery → Countdown → RSVP → Thank You
+ * Storytelling flow: Opening → Hero → Invitation → Story → Details → Gallery → Countdown → RSVP → Film → Thank You
  *
  * Perf rule: no scroll-position state at this level. Anything that reacts to
  * scrolling (progress bar, back-to-top, nav highlight, music-player reveal)
@@ -133,6 +134,7 @@ const WeddingV2: React.FC = () => {
         <GallerySection />
         <CountdownSection />
         <RSVPSection />
+        <FilmSection />
         <ThankYouSection />
       </main>
 

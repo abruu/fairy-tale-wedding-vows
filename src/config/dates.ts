@@ -285,6 +285,18 @@ export const WEDDING_CONFIG = {
      * the video to end.
      */
     introRevealAtSeconds: 4.5,
+    /**
+     * Pre-wedding film (portrait 9:16, 46 s) shown after the wishes section.
+     * Compressed from "Prewed _ FILM.mp4" (4K, 69 MB): phones get the 720p
+     * cut, larger screens the 1080p one.
+     */
+    prewedFilm: {
+      src720: "/video/prewed-film-720.mp4",
+      src1080: "/video/prewed-film-1080.mp4",
+      poster: "/video/prewed-film-poster.webp",
+      /** Two stills from the film that float beside it as parallax layers */
+      stills: ["/video/prewed-still-a.webp", "/video/prewed-still-b.webp"],
+    },
     fireworks: {
       duration: 50000,
       intensity: 7,
