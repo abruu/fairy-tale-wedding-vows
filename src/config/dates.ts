@@ -126,7 +126,7 @@ export const WEDDING_CONFIG = {
       /** End time for "Add to calendar" — assumed ceremony + lunch (~3 h); adjust if known. */
       calendarEnd: "2026-12-28T14:00:00+05:30",
       /** The betrothal card leaves the Celebrations section from this moment (midnight IST after the day). */
-      hideCardAfter: "2026-01-01T00:00:00+05:30", // TEST — real value: "2026-12-29T00:00:00+05:30"
+      hideCardAfter: "2026-12-29T00:00:00+05:30",
       dateLabel: "Monday, 28th December 2026",
       time: "11:00 AM",
       venue: "St. Mary's Church, Elamgulam, Kottayam",
@@ -164,7 +164,7 @@ export const WEDDING_CONFIG = {
   // thank-you message in place of the usual hero.
   postWedding: {
     /** ISO with offset — the moment the site flips into post-wedding mode. */
-    activeFrom: "2026-01-01T00:00:00+05:30", // TEST — real value: "2027-01-03T00:00:00+05:30"
+    activeFrom: "2027-01-03T00:00:00+05:30",
     /** Plays muted on loop, full-viewport. */
     video: "/video/post-wedding.mp4",
     eyebrow: "With all our love",
