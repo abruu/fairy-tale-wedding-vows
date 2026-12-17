@@ -106,10 +106,21 @@ const WeddingV2: React.FC = () => {
     forcePlayRef.current?.();
   }, []);
 
-  // Set document title
+  // Set document title. After the wedding the tab (and what Google reads once
+  // it renders the page) says they are married, not that an invitation is open.
   useEffect(() => {
-    document.title = `${WEDDING_CONFIG.couple.displayNames} · ${WEDDING_CONFIG.couple.tagline}`;
-  }, []);
+    const { displayNames, tagline } = WEDDING_CONFIG.couple;
+    if (!postWedding) {
+      document.title = `${displayNames} · ${tagline}`;
+      return;
+    }
+    const title = `${displayNames} · Married on 2 January 2027`;
+    const description = `${displayNames} are married! Thank you for your prayers and blessings — enjoy the wedding album, gallery and pre-wedding film.`;
+    document.title = title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", description);
+    document.querySelector('meta[property="og:title"]')?.setAttribute("content", title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute("content", description);
+  }, [postWedding]);
 
   return (
     <div className="v2-root">

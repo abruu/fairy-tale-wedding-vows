@@ -126,10 +126,15 @@ export const comingSoonConfig = {
 
   // ─── Page metadata (injected into index.html at build time) ───
   seo: {
-    title: "Abrin & Elsa | Betrothal & Wedding Invitation",
-    /** One preview serves both family links (`/` and `/?=b`), so it names both events. */
+    /** ≤ 60 chars so Google shows it whole in search results. */
+    title: "Abrin & Elsa Wedding | 2 Jan 2027, Arimpur, Thrissur",
+    /** ≤ 160 chars. One preview serves the groom's link (`/`), so it names both events. */
     description:
-      "Abrin & Elsa invite you to their betrothal on 28 December 2026 at St. Mary's Church, Elamgulam, and their wedding on 2 January 2027 at St. Antony's Church, Arimpur.",
+      "Abrin & Elsa's wedding invitation: betrothal 28 Dec 2026 at St. Mary's Church, Elamgulam; Holy Matrimony 2 Jan 2027 at St. Antony's Church, Arimpur, Thrissur.",
+    /** Full legal names, for search queries that use them. */
+    fullNames: "Abrin C Saiju & Elsa P Francis",
+    keywords:
+      "Abrin Elsa wedding, Abrin & Elsa, Abrin C Saiju, Elsa P Francis, Abrin Elsa betrothal, wedding invitation, Kerala Christian wedding, St. Antony's Church Arimpur, St. Mary's Church Elamgulam, 2 January 2027",
     /**
      * Root-relative share card in /public (see scripts/og-image.html for the
      * source). Set to "" to omit the og:image / twitter:image tags entirely.
@@ -144,9 +149,9 @@ export const comingSoonConfig = {
      * Same 1200x630 size as ogImage.
      */
     bride: {
-      title: "Elsa & Abrin | Betrothal & Wedding Invitation",
+      title: "Elsa & Abrin Betrothal | 28 Dec 2026, Elamgulam, Kottayam",
       description:
-        "Elsa & Abrin invite you to their betrothal on 28 December 2026 at St. Mary's Church, Elamgulam, and their wedding on 2 January 2027 at St. Antony's Church, Arimpur.",
+        "Elsa & Abrin's invitation: betrothal 28 Dec 2026 at St. Mary's Church, Elamgulam, Kottayam; Holy Matrimony 2 Jan 2027 at St. Antony's Church, Arimpur, Thrissur.",
       ogImage: "/og-elsa-abrin-betrothal.jpg",
       imageAlt: "Elsa & Abrin — Betrothal, 28 December 2026",
     },

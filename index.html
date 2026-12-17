@@ -9,7 +9,9 @@
 
     <title>%WEDDING_TITLE%</title>
     <meta name="description" content="%WEDDING_DESCRIPTION%" />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="keywords" content="%WEDDING_KEYWORDS%" />
+    <meta name="author" content="%WEDDING_FULL_NAMES%" />
     <!-- NOTE: href values must not contain %TOKENS% — Vite decodes URL
          attributes at build time and "%WE…" is not a valid escape. -->
     <link rel="canonical" href="__WEDDING_SITE_URL__" />
@@ -63,6 +65,12 @@
 
   <body>
     <div id="root"></div>
+    <!-- Plain-text version for crawlers and previews that do not run scripts. -->
+    <noscript>
+      <h1>%WEDDING_NAMES% — Wedding Invitation</h1>
+      <p>%WEDDING_FULL_NAMES%</p>
+      <p>%WEDDING_DESCRIPTION%</p>
+    </noscript>
     <!-- IMPORTANT: DO NOT REMOVE THIS SCRIPT TAG OR THIS VERY COMMENT! -->
     <script src="https://cdn.gpteng.co/gptengineer.js" type="module"></script>
     <script type="module" src="/src/main.tsx"></script>

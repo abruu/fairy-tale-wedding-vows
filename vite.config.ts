@@ -4,7 +4,7 @@ import fs from "fs";
 import path from "path";
 import { componentTagger } from "lovable-tagger";
 import { comingSoonConfig } from "./src/coming-soon/config";
-import { BRIDE_INVITE_PATH } from "./src/config/dates";
+import { BRIDE_INVITE_PATH, WEDDING_CONFIG } from "./src/config/dates";
 import {
   buildIcs,
   getCalendarEvent,
@@ -22,26 +22,49 @@ const absolute = (p: string) =>
 const names = `${groom} & ${bride}`;
 const ogImage = absolute(seo.ogImage);
 
-/** Schema.org Event — only facts we actually have. */
+/** Where each church is — Event.location needs a locality, not just a name. */
+const PLACES = {
+  betrothal: { addressLocality: "Elamgulam, Kottayam", addressRegion: "Kerala" },
+  wedding: { addressLocality: "Arimpur, Thrissur", addressRegion: "Kerala" },
+} as const;
+
+const fullNames = seo.fullNames;
+const place = (key: "betrothal" | "wedding") => ({
+  "@type": "Place",
+  name: WEDDING_CONFIG.events[key].venue,
+  address: { "@type": "PostalAddress", ...PLACES[key], addressCountry: "IN" },
+});
+const eventLd = (key: "betrothal" | "wedding") => {
+  const ev = WEDDING_CONFIG.events[key];
+  return {
+    "@type": "Event",
+    name: `${key === "wedding" ? "Wedding" : "Betrothal"} of ${fullNames}`,
+    startDate: WEDDING_CONFIG.dates[key === "wedding" ? "wedding" : "engagement"],
+    endDate: ev.calendarEnd,
+    location: place(key),
+    eventStatus: "https://schema.org/EventScheduled",
+    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    description: `${key === "wedding" ? "Holy Matrimony" : "Betrothal ceremony"} of ${names} on ${ev.dateLabel} at ${ev.time}, ${ev.venue}.`,
+    url: siteUrl,
+    inLanguage: "en-IN",
+    ...(ogImage ? { image: [ogImage] } : {}),
+  };
+};
+
+/** Schema.org — the site itself plus both ceremonies, so search can show dates and venues. */
 const jsonLd = JSON.stringify({
   "@context": "https://schema.org",
-  "@type": "Event",
-  name: `Wedding of ${names}`,
-  startDate: seo.isoDate,
-  location: {
-    "@type": "Place",
-    name: seo.venueName,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: seo.venueLocality,
-      addressCountry: "IN",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      name: `${names} Wedding`,
+      alternateName: [fullNames, `${bride} & ${groom}`],
+      url: siteUrl,
+      inLanguage: "en-IN",
     },
-  },
-  eventStatus: "https://schema.org/EventScheduled",
-  eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
-  description: seo.description,
-  url: siteUrl,
-  ...(ogImage ? { image: [ogImage] } : {}),
+    eventLd("wedding"),
+    eventLd("betrothal"),
+  ],
 });
 
 const tokens: Record<string, string> = {
@@ -61,6 +84,8 @@ const tokens: Record<string, string> = {
   "%WEDDING_LOCALE%": seo.locale,
   "%WEDDING_TWITTER_CARD%": seo.twitterCard,
   "%WEDDING_JSON_LD%": jsonLd,
+  "%WEDDING_KEYWORDS%": seo.keywords,
+  "%WEDDING_FULL_NAMES%": fullNames,
 };
 
 // "Add to calendar" files (/calendar/betrothal.ics, /calendar/wedding.ics)
