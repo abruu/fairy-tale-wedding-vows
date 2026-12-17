@@ -345,6 +345,18 @@ export const WEDDING_CONFIG = {
         src: "/abrinelsa/couple-7.jpg",
         alt: "Abrin and Elsa",
       },
+      {
+        src: "/abrinelsa/couple-8.jpg",
+        alt: "Abrin and Elsa laughing together on a spiral staircase beside a red wall",
+      },
+      {
+        src: "/abrinelsa/couple-9.jpg",
+        alt: "Abrin and Elsa running hand in hand past a whitewashed heritage house",
+      },
+      {
+        src: "/abrinelsa/couple-10.jpg",
+        alt: "Abrin and Elsa walking down a Fort Kochi lane",
+      },
     ],
   },
 
