@@ -1,25 +1,35 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { WEDDING_CONFIG } from "@/config/dates";
-import { MapPin, Clock, Navigation, ArrowUpRight, UtensilsCrossed } from "lucide-react";
+import {
+  MapPin,
+  Clock,
+  Navigation,
+  ArrowUpRight,
+  UtensilsCrossed,
+} from "lucide-react";
 import { SectionHeader } from "../shared/SectionHeader";
 import { CrossMotif } from "../shared/CrossMotif";
 import { MiniCountdown } from "../shared/MiniCountdown";
 import { AddToCalendar } from "../shared/AddToCalendar";
 import type { CalendarEventKey } from "@/lib/calendar";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
+import { useHasPassed } from "../../hooks/useHasPassed";
 import { DURATION, EASE_OUT, fadeRise, motionVariants } from "../../lib/motion";
 
 /**
  * Celebrations — two asymmetric "ticket stub" cards in date order. Whichever
  * event this invite leads with (wedding by default, betrothal on the
- * bride's-family `?=b` link) is rendered larger/primary.
+ * bride's-family `?=b` link) is rendered larger/primary. Once the betrothal
+ * day is over its card is removed and the wedding card stands alone.
  */
 export const WeddingDetailsSection: React.FC = () => {
   const betrothal = WEDDING_CONFIG.events.betrothal;
   const wedding = WEDDING_CONFIG.events.wedding;
   const { featured } = WEDDING_CONFIG.invite;
-  const betrothalFeatured = featured.eventKey === "betrothal";
+  const betrothalOver = useHasPassed(betrothal.hideCardAfter);
+  const betrothalFeatured = featured.eventKey === "betrothal" && !betrothalOver;
+  const headingLabel = betrothalOver ? "Wedding" : featured.label;
 
   return (
     <section
@@ -41,7 +51,7 @@ export const WeddingDetailsSection: React.FC = () => {
       >
         <SectionHeader
           eyebrow="Join Us"
-          title={`${featured.label} Celebrations`}
+          title={`${headingLabel} Celebrations`}
           subtitle="We invite you to be part of our journey as we celebrate our union"
           variant="dark"
         />
@@ -50,26 +60,33 @@ export const WeddingDetailsSection: React.FC = () => {
           className="v2-details-grid"
           style={{
             display: "grid",
-            gridTemplateColumns: betrothalFeatured ? "1.4fr 1fr" : "1fr 1.4fr",
+            gridTemplateColumns: betrothalOver
+              ? "minmax(0, 40rem)"
+              : betrothalFeatured
+                ? "1.4fr 1fr"
+                : "1fr 1.4fr",
+            justifyContent: "center",
             gap: "clamp(1.5rem, 3vw, 2.5rem)",
             marginTop: "4rem",
             alignItems: "stretch",
           }}
         >
-          <EventTicket
-            label="Betrothal"
-            dateLabel={betrothal.dateLabel}
-            time={betrothal.time}
-            venue={betrothal.venue}
-            mapsUrl={betrothal.mapsUrl}
-            receptionLabel={betrothal.receptionLabel}
-            receptionVenue={betrothal.receptionVenue}
-            receptionMapsUrl={betrothal.receptionMapsUrl}
-            targetDate={WEDDING_CONFIG.dates.engagement}
-            calendarKey="betrothal"
-            featured={betrothalFeatured}
-            fromLeft
-          />
+          {!betrothalOver && (
+            <EventTicket
+              label="Betrothal"
+              dateLabel={betrothal.dateLabel}
+              time={betrothal.time}
+              venue={betrothal.venue}
+              mapsUrl={betrothal.mapsUrl}
+              receptionLabel={betrothal.receptionLabel}
+              receptionVenue={betrothal.receptionVenue}
+              receptionMapsUrl={betrothal.receptionMapsUrl}
+              targetDate={WEDDING_CONFIG.dates.engagement}
+              calendarKey="betrothal"
+              featured={betrothalFeatured}
+              fromLeft
+            />
+          )}
           <EventTicket
             label="Holy Matrimony"
             dateLabel={wedding.dateLabel}
@@ -137,7 +154,12 @@ const EventTicket: React.FC<EventTicketProps> = ({
         show: {
           opacity: 1,
           x: 0,
-          transition: { duration: DURATION.slow, ease: EASE_OUT, staggerChildren: 0.08, delayChildren: 0.15 },
+          transition: {
+            duration: DURATION.slow,
+            ease: EASE_OUT,
+            staggerChildren: 0.08,
+            delayChildren: 0.15,
+          },
         },
       })}
       initial="hidden"
@@ -240,7 +262,6 @@ const EventTicket: React.FC<EventTicketProps> = ({
             completeText="It's Here! ✓"
           />
         </div>
-
       </div>
     </motion.div>
   );
@@ -311,7 +332,12 @@ const DetailRow: React.FC<{
         >
           <Navigation size={12} strokeWidth={2} aria-hidden="true" />
           <span>Directions</span>
-          <ArrowUpRight size={12} strokeWidth={2} className="v2-map-link-arrow" aria-hidden="true" />
+          <ArrowUpRight
+            size={12}
+            strokeWidth={2}
+            className="v2-map-link-arrow"
+            aria-hidden="true"
+          />
         </a>
       )}
       {action}

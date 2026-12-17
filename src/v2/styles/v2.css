@@ -3284,3 +3284,69 @@
 .v2-film--static .v2-film-track { height: auto; }
 .v2-film--static .v2-film-stage { position: relative; height: auto; padding: 3rem 0 5rem; }
 .v2-film--static .v2-film-still { display: none; }
+
+/* ═══ Post-wedding albums ═══ */
+.v2-album-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 2.5rem;
+}
+.v2-album-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.7rem 1.4rem;
+  border-radius: 999px;
+  border: 1px solid var(--v2-line);
+  background: transparent;
+  color: rgba(234, 228, 216, 0.7);
+  font-family: var(--v2-font-sans);
+  font-size: 0.68rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.3s, border-color 0.3s, color 0.3s;
+}
+.v2-album-tab:hover { border-color: var(--v2-gold); color: var(--v2-ivory); }
+.v2-album-tab:focus-visible { outline: 2px solid var(--v2-gold-light); outline-offset: 3px; }
+.v2-album-tab.is-active {
+  background: rgba(198, 161, 91, 0.18);
+  border-color: var(--v2-gold);
+  color: var(--v2-gold-light);
+}
+.v2-album-tab span {
+  font-size: 0.6rem;
+  letter-spacing: 0.05em;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(198, 161, 91, 0.22);
+}
+.v2-album-soon {
+  max-width: 30rem;
+  margin: 3rem auto 0;
+  padding: 3rem 1.75rem;
+  text-align: center;
+  border: 1px dashed var(--v2-line);
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--v2-gold);
+}
+.v2-album-soon svg { display: block; margin: 0 auto; }
+.v2-album-soon h3 {
+  margin: 1rem 0 0.6rem;
+  font-family: var(--v2-font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.4rem, 3.5vw, 1.8rem);
+  color: var(--v2-ivory);
+}
+.v2-album-soon p {
+  margin: 0;
+  font-family: var(--v2-font-display);
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: rgba(234, 228, 216, 0.6);
+}

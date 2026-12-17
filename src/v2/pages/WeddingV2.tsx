@@ -15,6 +15,7 @@ import { GallerySection } from "../components/sections/GallerySection";
 import { CountdownSection } from "../components/sections/CountdownSection";
 import { RSVPSection } from "../components/sections/RSVPSection";
 import { FilmSection } from "../components/sections/FilmSection";
+import { AlbumsSection } from "../components/sections/AlbumsSection";
 import { ThankYouSection } from "../components/sections/ThankYouSection";
 import { ArrowUp } from "lucide-react";
 import { useSmoothScroll } from "../hooks/useSmoothScroll";
@@ -29,6 +30,15 @@ const NAV_ITEMS = [
   { id: "gallery", label: "Gallery" },
   { id: "countdown", label: "Countdown" },
   { id: "rsvp", label: "RSVP" },
+];
+
+/** After the wedding the invitation-only sections are dropped, so the menu shrinks with them. */
+const POST_WEDDING_NAV_ITEMS = [
+  { id: "hero", label: "Home" },
+  { id: "story", label: "Story" },
+  { id: "albums", label: "Wedding Album" },
+  { id: "gallery", label: "Gallery" },
+  { id: "film", label: "Film" },
 ];
 
 /** Back-to-top button — owns its own scroll threshold so the page doesn't re-render. */
@@ -54,6 +64,7 @@ const BackToTop: React.FC<{ lenisRef: React.MutableRefObject<Lenis | null> }> = 
 /**
  * Wedding V2 — Main page composing all sections.
  * Storytelling flow: Opening → Hero → Invitation → Story → Details → Gallery → Countdown → RSVP → Film → Thank You
+ * After the wedding: Hero (video) → Story → Wedding Album → Gallery → Film → Thank You
  *
  * Perf rule: no scroll-position state at this level. Anything that reacts to
  * scrolling (progress bar, back-to-top, nav highlight, music-player reveal)
@@ -116,7 +127,7 @@ const WeddingV2: React.FC = () => {
       {/* Navigation */}
       {openingComplete && (
         <Navigation
-          items={NAV_ITEMS}
+          items={postWedding ? POST_WEDDING_NAV_ITEMS : NAV_ITEMS}
           onNavigate={handleNavigate}
         />
       )}
@@ -124,18 +135,29 @@ const WeddingV2: React.FC = () => {
       {/* Sections */}
       <main>
         {postWedding ? (
-          <PostWeddingHero onEnter={() => handleNavigate("invitation")} />
+          <>
+            {/* Post-wedding: thank-you video → story → wedding albums → gallery → film → thanks.
+                No invitation, celebrations, countdown or wishes form. */}
+            <PostWeddingHero onEnter={() => handleNavigate("story")} />
+            <OurStorySection onNavigate={handleNavigate} />
+            <AlbumsSection />
+            <GallerySection />
+            <FilmSection />
+            <ThankYouSection />
+          </>
         ) : (
-          <HeroSection play={heroPlay || openingComplete} onEnter={() => handleNavigate("invitation")} />
+          <>
+            <HeroSection play={heroPlay || openingComplete} onEnter={() => handleNavigate("invitation")} />
+            <InvitationSection />
+            <OurStorySection onNavigate={handleNavigate} />
+            <WeddingDetailsSection />
+            <GallerySection />
+            <CountdownSection />
+            <RSVPSection />
+            <FilmSection />
+            <ThankYouSection />
+          </>
         )}
-        <InvitationSection />
-        <OurStorySection onNavigate={handleNavigate} />
-        <WeddingDetailsSection />
-        <GallerySection />
-        <CountdownSection />
-        <RSVPSection />
-        <FilmSection />
-        <ThankYouSection />
       </main>
 
       {/* Music Player — always rendered so forcePlayRef is available during opening */}

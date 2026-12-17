@@ -92,7 +92,9 @@ interface GalleryItemProps {
   onClick: () => void;
 }
 
-const GalleryItem: React.FC<GalleryItemProps> = ({
+export const GALLERY_HEIGHTS = ["380px", "300px", "440px", "340px", "400px", "320px", "420px", "340px", "360px", "300px", "400px", "340px"];
+
+export const GalleryItem: React.FC<GalleryItemProps> = ({
   src,
   alt,
   height,
