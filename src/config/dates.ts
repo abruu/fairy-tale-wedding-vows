@@ -164,7 +164,7 @@ export const WEDDING_CONFIG = {
   // thank-you message in place of the usual hero.
   postWedding: {
     /** ISO with offset — the moment the site flips into post-wedding mode. */
-    activeFrom: "2027-01-03T00:00:00+05:30",
+    activeFrom: "2027-01-02T12:00:00+05:30", // wedding is 11:00 AM on 2 Jan — flips at noon the same day
     /** Plays muted on loop, full-viewport. */
     video: "/video/post-wedding.mp4",
     eyebrow: "With all our love",
